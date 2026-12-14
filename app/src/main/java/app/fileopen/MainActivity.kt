@@ -43,6 +43,12 @@ class MainActivity:ComponentActivity(){
             val error by vm.error.collectAsState()
             val busy by vm.busy.collectAsState()
             PaperTheme(theme){
+                val light=colors.background!=ink
+                SideEffect {
+                    val controller=androidx.core.view.WindowCompat.getInsetsController(window,window.decorView)
+                    controller.isAppearanceLightStatusBars=light
+                    controller.isAppearanceLightNavigationBars=light
+                }
                 Box(Modifier.safeDrawingPadding()){
                     Home(vm,theme)
                     doc?.let { Reader(it,vm) }
@@ -220,4 +226,5 @@ class MainActivity:ComponentActivity(){
             color=if(colors.background==ink)tint else ink)
     }
 }
+
 
