@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.*
 
+import androidx.compose.foundation.text.KeyboardOptions
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
@@ -104,3 +105,4 @@ import kotlin.math.*
         },confirmButton={TextButton({go(target-1);jump=false},enabled=target in 1..total){Text("Перейти")}})
     }
 }
+

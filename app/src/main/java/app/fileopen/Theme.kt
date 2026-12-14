@@ -21,6 +21,7 @@ val ink = Color(0xFF141416)
 val round = RoundedCornerShape(18.dp)
 val colors @Composable get() = MaterialTheme.colorScheme
 
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 @Composable fun PaperTheme(mode:Int, content:@Composable () -> Unit) {
     val night = mode == 0 || mode == 2 && isSystemInDarkTheme()
     val scheme = if(night) darkColorScheme(
@@ -40,4 +41,5 @@ val colors @Composable get() = MaterialTheme.colorScheme
         titleLarge=base.titleLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold)
     )) { Surface(Modifier.fillMaxSize(), color=scheme.background, content=content) }
 }
+
 
