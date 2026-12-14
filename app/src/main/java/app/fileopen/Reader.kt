@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
@@ -47,7 +48,7 @@ import coil3.compose.AsyncImage
     Surface(Modifier.fillMaxSize()){
         Column {
             if(bars) Row(verticalAlignment=Alignment.CenterVertically){
-                Action(Icons.Rounded.ArrowBack,"Закрыть"){back()}
+                Action(Icons.AutoMirrored.Rounded.ArrowBack,"Закрыть"){back()}
                 Text(doc.name,Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis,fontWeight=FontWeight.Bold)
                 Action(if(starred) Icons.Rounded.Star else Icons.Rounded.StarOutline,"Избранное"){vm.star(doc)}
                 Share(doc)
@@ -68,3 +69,4 @@ import coil3.compose.AsyncImage
         }
     }
 }
+

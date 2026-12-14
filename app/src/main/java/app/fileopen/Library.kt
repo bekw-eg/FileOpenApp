@@ -90,7 +90,10 @@ class FilesModel(private val app:Application):AndroidViewModel(app) {
         entries.value=list
         path.value=stack
     }
-    fun save(doc:Doc,page:Int) { viewModelScope.launch { db.position(doc.uri,page) } }
+    fun save(doc:Doc,page:Int) {
+        current.update { if(it?.uri==doc.uri) it.copy(page=page) else it }
+        viewModelScope.launch { db.position(doc.uri,page) }
+    }
     fun star(doc:Doc) { viewModelScope.launch {
         val known=db.find(doc.uri) ?: doc.copy(time=0)
         db.put(known.copy(star=!known.star))
@@ -101,3 +104,4 @@ class FilesModel(private val app:Application):AndroidViewModel(app) {
         runCatching { resolver.releasePersistableUriPermission(Uri.parse(doc.uri),1) }
     } }
 }
+

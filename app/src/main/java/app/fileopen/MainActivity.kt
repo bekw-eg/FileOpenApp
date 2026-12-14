@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
@@ -31,8 +32,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 class MainActivity:ComponentActivity(){
-    override fun onCreate(state:Bundle?){
-        super.onCreate(state)
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val vm by viewModels<FilesModel>()
         if(vm.current.value==null && intent.action==Intent.ACTION_VIEW) intent.data?.let { vm.open(it) }
@@ -103,7 +104,7 @@ class MainActivity:ComponentActivity(){
         LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
             item {
                 Row(verticalAlignment=Alignment.CenterVertically){
-                    if(tab==2 && !roots) Action(Icons.Rounded.ArrowBack,"Назад"){up()}
+                    if(tab==2 && !roots) Action(Icons.AutoMirrored.Rounded.ArrowBack,"Назад"){up()}
                     else Image(painterResource(R.drawable.logo),null,Modifier.size(34.dp))
                     Text(if(tab==0)"FileOpener" else if(tab==2 && !roots) path.last().name else tabs[tab],
                         Modifier.weight(1f).padding(start=10.dp),style=MaterialTheme.typography.titleLarge,maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -136,7 +137,7 @@ class MainActivity:ComponentActivity(){
                 Row(verticalAlignment=Alignment.CenterVertically){
                     Text(if(tab==0)"Недавние" else "Файлы и папки",Modifier.weight(1f),fontWeight=FontWeight.Bold,fontSize=19.sp)
                     Box {
-                        Action(Icons.Rounded.Sort,"Сортировка"){sort=true}
+                        Action(Icons.AutoMirrored.Rounded.Sort,"Сортировка"){sort=true}
                         DropdownMenu(sort,{sort=false}){
                             listOf("По дате","По названию","По размеру").forEachIndexed { i,s ->
                                 DropdownMenuItem({Text(if(i==order)"✓  "+s else s)},{order=i;sort=false})
@@ -219,3 +220,4 @@ class MainActivity:ComponentActivity(){
             color=if(colors.background==ink)tint else ink)
     }
 }
+
